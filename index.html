@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomasz Mickiewicz - Amazon FBA / AMZ Elite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --red:#dc2626; --dark:#0f172a; --light:#f8fafc;
+    --muted:#64748b; --border:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Inter',sans-serif;color:var(--dark);
+    background:linear-gradient(160deg,#0f172a 0%,#1e293b 55%,#0f172a 100%);
+    min-height:100vh;padding:48px 16px;line-height:1.6;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+
+  /* ── Header card ── */
+  .card{
+    background:#fff;border-radius:24px;padding:40px 36px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);margin-bottom:24px;
+  }
+  .top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .avatar{
+    width:96px;height:96px;border-radius:50%;object-fit:cover;
+    border:4px solid var(--red);flex-shrink:0;
+  }
+  .top h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+  .top .role{color:var(--red);font-weight:600;margin-top:2px}
+  .top .handle{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 6px}
+  .stat{background:var(--light);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center}
+  .stat b{display:block;font-size:1.45rem;font-weight:800;color:var(--red);line-height:1.1}
+  .stat span{font-size:.72rem;color:var(--muted);font-weight:500}
+
+  .bio{margin-top:26px}
+  .bio p{font-size:.97rem;color:#334155;margin-bottom:14px}
+  .bio strong{color:var(--dark)}
+  .bio .lead{font-size:1.05rem;font-weight:500}
+
+  /* ── Link sections ── */
+  .section{background:#fff;border-radius:24px;padding:28px 30px;margin-bottom:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+  .section h2{
+    font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px
+  }
+  .section h2 i{color:var(--red)}
+
+  .links{display:flex;flex-direction:column;gap:11px}
+  a.link{
+    display:flex;align-items:center;gap:15px;text-decoration:none;color:var(--dark);
+    background:var(--light);border:1px solid var(--border);border-radius:14px;
+    padding:14px 18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  }
+  a.link:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(220,38,38,.12);border-color:var(--red)}
+  a.link .ico{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    font-size:1.15rem;color:#fff;flex-shrink:0;
+  }
+  a.link .txt{flex:1;min-width:0}
+  a.link .txt b{display:block;font-weight:600;font-size:.98rem}
+  a.link .txt span{display:block;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  a.link .arrow{color:var(--muted);font-size:.85rem}
+
+  /* brand colors */
+  .c-web{background:var(--dark)} .c-yt{background:#ff0000} .c-news{background:#7c3aed}
+  .c-skool{background:#16a34a} .c-li{background:#0a66c2} .c-fb{background:#1877f2}
+  .c-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .c-tt{background:#000} .c-wa{background:#25d366} .c-mail{background:var(--red)}
+  .c-cons{background:var(--red)}
+
+  /* highlight (website = main hub) */
+  a.link.hub{background:linear-gradient(135deg,#0f172a,#1e293b);border:none;color:#fff}
+  a.link.hub .txt span{color:#94a3b8}
+  a.link.hub .arrow{color:#fff}
+
+  /* non-clickable info notes ("ponadto") */
+  .ponadto{margin-top:16px;padding-top:18px;border-top:1px dashed var(--border)}
+  .ponadto .lead{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-bottom:12px}
+  .notes{display:flex;flex-direction:column;gap:11px}
+  .note{
+    display:flex;align-items:center;gap:15px;
+    background:#fff;border:1px dashed var(--border);border-radius:14px;padding:13px 18px;
+  }
+  .note .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;color:#fff;flex-shrink:0}
+  .note .ntxt{flex:1;min-width:0}
+  .note .ntxt b{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.98rem}
+  .note .ntxt span.sub{display:block;font-size:.82rem;color:var(--muted);margin-top:1px}
+  .badge{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red);background:#fef2f2;border:1px solid #fecaca;border-radius:20px;padding:2px 9px}
+
+  /* ── Role section ── */
+  .role-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .role-head .rico{
+    width:46px;height:46px;border-radius:12px;background:var(--dark);color:#fff;
+    display:grid;place-items:center;font-size:1.15rem;flex-shrink:0
+  }
+  .role-head b{display:block;font-size:1.08rem;font-weight:800;letter-spacing:-.01em}
+  .role-head span{display:block;font-size:.85rem;color:var(--red);font-weight:600}
+  .role-list{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:13px}
+  .role-list li{display:flex;gap:13px;font-size:.95rem;color:#334155;line-height:1.5}
+  .role-list li i{color:var(--red);font-size:.85rem;margin-top:5px;flex-shrink:0}
+  .role-list li strong{color:var(--dark)}
+
+  .foot{text-align:center;color:#64748b;font-size:.82rem;padding:8px 0 4px}
+  .foot a{color:#94a3b8;text-decoration:none}
+
+  @media(max-width:520px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .top h1{font-size:1.4rem}
+    .card,.section{padding:26px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER + BIO -->
+  <div class="card">
+    <div class="top">
+      <img class="avatar" src="https://beehiiv-images-production.s3.amazonaws.com/uploads/user/profile_picture/1f1ed5c1-53e3-4875-85b6-6f95bf9a1db8/amz.elite_-_konsultacje_amazon_fba.png" alt="Tomasz Mickiewicz">
+      <div>
+        <h1>Tomasz Mickiewicz</h1>
+        <div class="role">Amazon FBA i e-commerce</div>
+        <div class="handle">@amz.elite &middot; tomaszmickiewicz.eu</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>13</b><span>lat na Amazonie</span></div>
+      <div class="stat"><b>22</b><span>lata w e-commerce</span></div>
+      <div class="stat"><b>3</b><span>marki własne</span></div>
+      <div class="stat"><b>300+</b><span>filmów na YouTube</span></div>
+    </div>
+
+    <div class="bio">
+      <p class="lead">Praktyk modelu <strong>Amazon FBA</strong> i edukator.</p>
+      <p>Zaczynałem w <strong>2004 roku na Allegro</strong>, wykorzystując wejście Polski do UE. W 2008 stworzyłem <strong>własną markę zegarków</strong>, zanim private label stał się standardem. Od <strong>2013 roku</strong> skupiam się na Amazonie - od wholesale, przez retail arbitrage do marek własnych.</p>
+      <p>Od <strong>2022 roku</strong> współpracuję z agregatorem marek amazonowych z Londynu, odpowiadając za operacje i compliance na wielu markach. <strong>Od 5 lat konsultuję</strong> przedsiębiorców w Polsce: od startu, przez skalowanie, po wychodzenie z blokad i spadków sprzedaży. Aktywnie wdrażam AI w e-commerce i testuję w praktyce mechanizmy takie jak <strong>Alexa for Shopping i COSMO</strong>.</p>
+    </div>
+  </div>
+
+  <!-- OBSZARY SPECJALIZACJI -->
+  <div class="section">
+    <div class="role-head">
+      <span class="rico"><i class="fas fa-gears"></i></span>
+      <div>
+        <b>Obszary specjalizacji</b>
+      </div>
+    </div>
+    <ul class="role-list">
+      <li><i class="fas fa-circle"></i><span><strong>Cross-funkcyjny operator</strong> - pracuję w poprzek działów, szybko przełączam się między obszarami i odblokowuję zespół tam, gdzie pojawiają się nowe problemy.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Ekspansja na nowe marketplace'y</strong> - wejścia na kolejne rynki i platformy.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Współpraca cross-team i z partnerami</strong> - spinam pracę zarówno z wewnętrznymi działami (logistyka, finanse, NPD, Creative), jak i z zewnętrznymi agencjami, service providerami oraz freelancerami: briefy, kontrola jakości, egzekwowanie standardów.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>AI i automatyzacja operacji</strong> - projektowanie procesów opartych o AI (Amazon Rekognition, Claude Code, Obsidian, Alexa for Shopping).</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Bezpieczeństwo konta i listingów</strong> - ochrona zdrowia konta, przeciwdziałanie blokadom, suppressions i suspensions.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Compliance listingowy i marketingowy</strong> - zgodność z ToS i politykami Amazona, policy enforcement, appeals i reinstatements, zgodność przekazu marketingowego.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Budowa, aktualizacja i optymalizacja listingów</strong> - listing building, bieżące aktualizacje i optymalizacja contentu pod konwersję i widoczność.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>KYC, VAT i ustawienia podatkowe</strong> - weryfikacje KYC oraz konfiguracja ustawień podatkowych konta.</span></li>
+      <li><i class="fas fa-circle"></i><span><strong>Akwizycje: due diligence i integracja</strong> - audyt po stronie Amazona (jakość konta i listingów, wariacje, blokady, suppressions, zgodność z ToS, ryzyka), plan naprawczy i plan skalowania.</span></li>
+    </ul>
+  </div>
+
+  <!-- MÓJ HUB -->
+  <div class="section">
+    <div class="links">
+      <a class="link hub" href="https://tomaszmickiewicz.eu" target="_blank" rel="noopener">
+        <span class="ico c-web"><i class="fas fa-globe"></i></span>
+        <span class="txt"><b>tomaszmickiewicz.eu</b><span>Strona główna - bio, blog, konsultacje, kontakt</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- EDUKACJA / TREŚCI -->
+  <div class="section">
+    <h2><i class="fas fa-graduation-cap"></i> Edukacja &amp; treści</h2>
+    <div class="links">
+      <a class="link" href="https://www.youtube.com/channel/UCDl7_2GPoWXh6sDgdzYb0Ew" target="_blank" rel="noopener">
+        <span class="ico c-yt"><i class="fab fa-youtube"></i></span>
+        <span class="txt"><b>YouTube - amz.elite</b><span>300+ filmów o Seller Central bez uproszczeń</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="link" href="https://amzelite.beehiiv.com/" target="_blank" rel="noopener">
+        <span class="ico c-news"><i class="fas fa-envelope-open-text"></i></span>
+        <span class="txt"><b>Newsletter AMZ Elite</b><span>Cotygodniowa dawka wiedzy o Amazonie</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="link" href="https://www.facebook.com/groups/565760531148584" target="_blank" rel="noopener">
+        <span class="ico c-fb"><i class="fab fa-facebook-f"></i></span>
+        <span class="txt"><b>Grupa na Facebooku</b><span>Otwarta społeczność sprzedawców Amazon</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="ponadto">
+      <div class="lead">Ponadto</div>
+      <div class="notes">
+        <div class="note">
+          <span class="ico c-skool"><i class="fas fa-users"></i></span>
+          <div class="ntxt">
+            <b>Skool <span class="badge">w budowie</span></b>
+            <span class="sub">Tu będę dzielił się SOP-ami amazonowymi i frameworkami</span>
+          </div>
+        </div>
+        <div class="note">
+          <span class="ico c-wa"><i class="fab fa-whatsapp"></i></span>
+          <div class="ntxt">
+            <b>Zamknięta grupa WhatsApp</b>
+            <span class="sub">Społeczność zrzeszająca polskich sprzedawców na Amazonie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="section">
+    <h2><i class="fas fa-hashtag"></i> Social media</h2>
+    <div class="links">
+      <a class="link" href="https://www.linkedin.com/company/94234627" target="_blank" rel="noopener">
+        <span class="ico c-li"><i class="fab fa-linkedin-in"></i></span>
+        <span class="txt"><b>LinkedIn</b><span>AMZ Elite</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="link" href="https://www.instagram.com/amz.elite/" target="_blank" rel="noopener">
+        <span class="ico c-ig"><i class="fab fa-instagram"></i></span>
+        <span class="txt"><b>Instagram</b><span>@amz.elite</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="link" href="https://www.tiktok.com/@amz.elite" target="_blank" rel="noopener">
+        <span class="ico c-tt"><i class="fab fa-tiktok"></i></span>
+        <span class="txt"><b>TikTok</b><span>@amz.elite</span></span>
+        <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="foot">
+    &copy; Tomasz Mickiewicz - AMZ Elite &middot; <a href="https://tomaszmickiewicz.eu" target="_blank" rel="noopener">tomaszmickiewicz.eu</a>
+  </div>
+
+</div>
+</body>
+</html>
